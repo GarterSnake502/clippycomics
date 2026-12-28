@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Clippy Comics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+</head>
+<body>
+  <div id='contentdiv'>
+      <nav class="navbar">
+        <a href="index.html">Comics</a>
+        <a href="characters.html">Characters</a>
+        <a href="recent.html">Recent Comments</a>
+        <a href="chat.html">Chat</a>
+      </nav>
+      <label class='header1' id='clippycomicslabel'>Chat</label>
+      <br>
+      <div id='commentdiv'>
+        <form id='commentinput'>
+          <label for='commentname'>Name (optional)</label>
+          <input id='commentname' name='name' type='text' maxlength='80'>
+          <label for='commentmessage'>Comment</label>
+          <textarea id='commentmessage' name='message' maxlength='2000' required></textarea>
+          <button id='commentsubmit' type='submit'>Send</button>
+          <p id='commentstatus' role='status' aria-live='polite'></p>
+        </form>
+        <div id='commenthistorydiv'></div>
+        <br>
+      </div>
+  </div>
+  <p><br></p>
+  <script src='common.js'></script>
+  <script src='comments-api.js'></script>
+  <script src='comments-ui.js'></script>
+  <script>
+    const activeComicId = -1;
+    displayComments(activeComicId);
+  </script>
+</body>
+</html>

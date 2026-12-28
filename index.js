@@ -7,8 +7,6 @@ const maxIndex = 365; // ENTER COMIC COUNT HERE
 var bookmark = 0;
 let activeComicId = null;
 
-const msPerDay = 1000 * 60 * 60 * 24;
-
 function addDays(date, days) {
   const result = new Date(date);
   result.setDate(result.getDate() + days);

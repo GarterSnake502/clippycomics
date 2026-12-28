@@ -1,5 +1,6 @@
 // shortcut for document.getElementById
 const ee = (id) => document.getElementById(id);
+const msPerDay = 1000 * 60 * 60 * 24;
 // --- Manage Cookies --- //
 function setCookie(cname, cvalue, exdays) {
   const d = new Date();
