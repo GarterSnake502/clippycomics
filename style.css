@@ -19,6 +19,23 @@ button {
     background: #888888;
     text-align: center;
 }
+.navbar {
+  text-align: center;
+  font-size: 0.9rem;
+}
+.navbar a {
+  color: #444;
+}
+.navbar a:hover {
+  color: black;
+}
+.navbar a + a::before {
+  content: "·";
+  display: inline-block;
+  margin: 0 8px;
+  color: #444;
+  text-decoration: none;
+}
 #comicdiv {
   width: 95%;
   height: auto;
