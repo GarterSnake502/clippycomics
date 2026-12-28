@@ -102,3 +102,34 @@ button {
   color: #555;
   font-size: 0.8em;
 }
+.characterlist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+.character {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #000;
+  background: #999;
+  text-align: left; /* #contentdiv centers text by default */
+}
+.character img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  flex-shrink: 0; /* keeps long text from squishing the image */
+}
+.characterinfo {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.characterinfo h2 {
+  margin: 0 0 6px;
+  font-size: 1.2em;
+}
+.characterinfo p {
+  margin: 0;
+}
