@@ -70,6 +70,7 @@ button:disabled {
 }
 
 .navbar {
+  padding-top: 8px;
   text-align: center;
   font-size: 0.9rem;
 }
@@ -284,4 +285,11 @@ a.commenttimestamp:hover {
 
 .characterinfo p {
   margin: 0;
+}
+#visitcounter {
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--muted-color);
+  margin-top: 12px;
+  padding-bottom: 12px;
 }

@@ -23,3 +23,26 @@ function getCookie(cname) {
   }
   return "";
 }
+// --- Visit Counter --- //
+async function loadVisitCounter() {
+    const counter = document.getElementById("visitcounter");
+    if (!counter) return;
+
+    const visited = sessionStorage.getItem("visited");
+
+    const response = await fetch(
+        "https://cc-comments-api.trouttrifle.workers.dev/visits",
+        { method: visited ? "GET" : "POST" }
+    );
+
+    if (!response.ok) return;
+
+    const data = await response.json();
+
+    sessionStorage.setItem("visited", "true");
+
+    counter.textContent = `${data.count} visits since January 1, 2027`;
+    console.log(counter.textContent);
+}
+
+loadVisitCounter().catch(console.error);
