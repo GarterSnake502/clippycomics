@@ -40,7 +40,7 @@ async function displayComicAtDate(date) {
 
   bookmark = dayIndex;
   setCookie('bookmark', bookmark, 365);
-  window.history.replaceState({}, "", "/index.html?comic=" + bookmark); // change address url w/o reloading
+  window.history.replaceState({}, "", "/?comic=" + bookmark); // change address url w/o reloading
   ee('jumpdate').value = toInputDate(date);
 }
 

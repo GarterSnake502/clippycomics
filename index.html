@@ -42,8 +42,12 @@
           <label for='commentname'>Name (optional)</label>
           <input id='commentname' name='name' type='text' maxlength='50'>
           <label for='commentmessage'>Comment</label>
-          <textarea id='commentmessage' name='message' maxlength='2000' required></textarea>
-          <button id='commentsubmit' type='submit'>Send</button>
+          <textarea id='commentmessage' name='message' maxlength='2000'></textarea>
+          <div id='commentactions'>
+            <button id='commentsubmit' type='submit'>Send</button>
+            <button id='attachimage' type='button'>+ Image</button>
+            <input id='commentimage' type='file' accept='image/*' hidden>
+          </div>
           <p id='commentstatus' role='status' aria-live='polite'></p>
         </form>
         <div id='commenthistorydiv'></div>
