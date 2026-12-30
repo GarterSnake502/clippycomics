@@ -5,6 +5,7 @@ html, body {
 }
 button {
   font-size: 16px;
+  cursor: pointer;
 }
 .header1 {
   font-size: 32px;
@@ -13,7 +14,7 @@ button {
   font-size: 24px;
 }
 #contentdiv {
-    width: 512px;
+    width: 900px;
     max-width: 95%;
     margin: 12px auto;
     background: #888888;
@@ -24,7 +25,7 @@ button {
   font-size: 0.9rem;
 }
 .navbar a {
-  color: #444;
+  color: #333;
 }
 .navbar a:hover {
   color: black;
@@ -33,12 +34,13 @@ button {
   content: "·";
   display: inline-block;
   margin: 0 8px;
-  color: #444;
+  color: #333;
   text-decoration: none;
 }
 #comicdiv {
   width: 95%;
   height: auto;
+  margin-top: 4px;
 }
 #transcriptdiv {
   max-height: 14dvh;
@@ -48,6 +50,35 @@ button {
   width: 95%;
   margin: 16px auto;
   text-align: left;
+}
+.reply-preview {
+    border-left: 2px solid #555;
+    padding: 3px 8px;
+    margin-bottom: 6px;
+    color: #222;
+    font-size: 0.85em;
+    min-width: 0;
+}
+.reply-preview strong,
+.reply-preview span {
+    display: block;
+}
+.reply-preview span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.reply-preview.clickable { cursor: pointer; }
+#cancelreply {
+    float: right;
+    border: none;
+    background: none;
+    color: #333;
+    cursor: pointer;
+    font-size: 16px;
+}
+#cancelreply:hover {
+  color: black;
 }
 #commentinput {
   display: flex;
@@ -92,15 +123,25 @@ button {
   border-radius: 0;
   background: #999;
   overflow-wrap: anywhere;
+  transition: background-color 0.3s;
 }
+.commentbubble.highlight { background-color: #fff3b0; }
 .commentmessage {
   margin: 6px 0;
   font-size: 0.9em;
   white-space: pre-wrap;
 }
 .commenttimestamp {
-  color: #555;
+  color: #333;
   font-size: 0.8em;
+}
+a.commenttimestamp {
+  color: #333;
+  cursor: pointer;
+  text-decoration: underline;
+}
+a.commenttimestamp:hover {
+  color: black;
 }
 .characterlist {
   display: flex;

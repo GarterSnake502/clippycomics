@@ -64,13 +64,13 @@ function createCommentBubble(comment) {
 
   const comicLink = document.createElement('a');
   comicLink.className = 'commenttimestamp';
-  if (comment.comic >= 0) {
-    comicLink.href = `index.html?comic=${encodeURIComponent(comment.comic)}`;
-    comicLink.innerText = `Comic ${comment.comic}`;
-  }
-  else {
+  if (comment.comic == -1) {
     comicLink.href = 'chat.html';
     comicLink.innerText = 'Chat';
+  }
+  else {
+    comicLink.href = `index.html?comic=${encodeURIComponent(comment.comic)}`;
+    comicLink.innerText = `Comic ${comment.comic}`;
   }
 
   bubble.append(author, message, timestamp, comicLink);
