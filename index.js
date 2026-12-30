@@ -40,8 +40,8 @@ async function displayComicAtDate(date) {
 
   bookmark = dayIndex;
   setCookie('bookmark', bookmark, 365);
-  // window.history.pushState({}, "", "/clippycomics/"); // get rid of url parameter, so user doesn't accidentally share specific link
-  window.history.pushState({}, "", "/index.html?comic=" + bookmark); // change address url w/o reloading
+  window.history.replaceState({}, "", "/index.html?comic=" + bookmark); // change address url w/o reloading
+  ee('jumpdate').value = toInputDate(date);
 }
 
 
@@ -85,27 +85,17 @@ function doLatest() {
   else currDate.setTime(maxIndexDate.getTime());
   displayComicAtDate(currDate);
 }
+// formats as yyyy-mm-dd in local time, which date inputs require
+function toInputDate(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
 function doJump() {
-  var month = parseInt(prompt("Enter month (1-12): "), 10);
-  console.log(month);
-  if (isNaN(month)) {
-    alert("The inputted month was invalid."); return;
-  }
-  var day = parseInt(prompt("Enter day: "), 10);
-  if (isNaN(day)) {
-    alert("The inputted day was invalid."); return;
-  }
-  var yearStr = prompt("Enter year (Default 2027): ");
-  if (yearStr == '') yearStr = '2027'; // hardcoded default 2027
-  var year = parseInt(yearStr, 10);
-  if (isNaN(year)) {
-    alert("The inputted date was invalid."); return;
-  }
-
-  var jumpDate = new Date(year, month - 1, day);
-  if (jumpDate > maxDate) jumpDate.setTime(maxDate.getTime());
-  if (jumpDate < minDate) jumpDate.setTime(minDate.getTime());
-  currDate.setTime(jumpDate);
+  const input = ee('jumpdate');
+  if (!input.value || !input.checkValidity()) return; // empty, incomplete, or OOB
+  const [year, month, day] = input.value.split('-').map(Number);
+  currDate.setTime(new Date(year, month - 1, day).getTime());
   displayComicAtDate(currDate);
 }
 
@@ -114,6 +104,9 @@ const maxDateIndex = Math.round((maxDate - minDate) / msPerDay); // how many com
 if (maxDateIndex >= maxIndex) { // comics have ended--set maxDate to last comic
   maxDate.setTime(addDays(minDate, maxIndex).getTime());
 }
+ee('jumpdate').min = toInputDate(minDate);
+ee('jumpdate').max = toInputDate(maxDate);
+ee('jumpdate').addEventListener('change', doJump);
 
 // --- Load Bookmarked Comic --- //
 var loadedBookmark = getCookie('bookmark');
