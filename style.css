@@ -1,16 +1,48 @@
+:root {
+  --page-bg: #333333;
+  --content-bg: #aaaaaa;
+  --panel-bg: #bbbbbb;
+  --input-bg: #cccccc;
+  --button-bg: #aaaaaa;
+  --text-color: #000000;
+  --muted-color: #333333;
+  --border-color: #444444;
+  --highlight-bg: #fff3b0;
+}
+
 html, body {
   height: 100%;
   margin: 0;
-  background: #333;
+  background: var(--page-bg);
+  color: var(--text-color);
 }
+
 button {
   font-size: 16px;
   cursor: pointer;
+  background: var(--button-bg);
+  color: var(--text-color);
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  border-radius: 0;
+  padding: 2px 8px;
 }
+
+button:active:not(:disabled) {
+  border-color: #404040 #fff #fff #404040;
+}
+
+button:disabled {
+  color: var(--muted-color);
+  opacity: 0.6;
+  cursor: default;
+}
+
 #jumpwrap {
   position: relative;
   display: inline-block;
 }
+
 #jumpdate {
   position: absolute;
   inset: 0;
@@ -18,195 +50,238 @@ button {
   height: 100%;
   box-sizing: border-box;
   opacity: 0;
-  pointer-events: none; /* clicks go to the button */
+  pointer-events: none;
 }
+
 .header1 {
   font-size: 32px;
 }
+
 .header2 {
   font-size: 24px;
 }
+
 #contentdiv {
-    width: 900px;
-    max-width: 95%;
-    margin: 12px auto;
-    background: #888888;
-    text-align: center;
+  width: 900px;
+  max-width: 95%;
+  margin: 12px auto;
+  background: var(--content-bg);
+  text-align: center;
 }
+
 .navbar {
   text-align: center;
   font-size: 0.9rem;
 }
+
 .navbar a {
-  color: #333;
+  color: var(--muted-color);
 }
+
 .navbar a:hover {
-  color: black;
+  color: var(--text-color);
 }
+
 .navbar a + a::before {
   content: "·";
   display: inline-block;
   margin: 0 8px;
-  color: #333;
+  color: var(--muted-color);
   text-decoration: none;
 }
+
 #comicdiv {
   width: 95%;
   height: auto;
   margin-top: 4px;
 }
+
 #transcriptdiv {
   max-height: 14dvh;
   overflow-y: auto;
 }
+
 #commentdiv {
   width: 95%;
   margin: 16px auto;
   text-align: left;
 }
+
 .reply-preview {
-    border-left: 2px solid #555;
-    padding: 3px 8px;
-    margin-bottom: 6px;
-    color: #222;
-    font-size: 0.85em;
-    min-width: 0;
+  border-left: 2px solid var(--border-color);
+  padding: 3px 8px;
+  margin-bottom: 6px;
+  color: var(--muted-color);
+  font-size: 0.85em;
+  min-width: 0;
 }
+
 .reply-preview strong,
 .reply-preview span {
-    display: block;
+  display: block;
 }
+
 .reply-preview span {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-.reply-preview.clickable { cursor: pointer; }
+
+.reply-preview.clickable {
+  cursor: pointer;
+}
+
 #cancelreply {
-    float: right;
-    border: none;
-    background: none;
-    color: #333;
-    cursor: pointer;
-    font-size: 16px;
+  float: right;
+  border: none;
+  background: none;
+  color: var(--muted-color);
+  cursor: pointer;
+  font-size: 16px;
 }
+
 #cancelreply:hover {
-  color: black;
+  color: var(--text-color);
 }
+
 #commentinput {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+
 #commentname,
 #commentmessage {
   box-sizing: border-box;
   width: 100%;
   font: inherit;
-  background: #AAA;
+  background: var(--input-bg);
+  color: var(--text-color);
 }
+
 #commentmessage {
   min-height: 90px;
   resize: vertical;
 }
+
 #commentactions {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 #attachimage {
   border: none;
   background: none;
   padding: 0;
-  color: #333;
+  color: var(--muted-color);
   font-size: 0.8em;
   text-decoration: underline;
-  max-width: 200px; /* shortens long filenames */
+  max-width: 200px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
 #attachimage:hover {
-  color: black;
+  color: var(--text-color);
 }
+
 #commentstatus {
   min-height: 1em;
   margin: 0;
 }
+
 #commenthistorydiv {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-top: 16px;
 }
+
 .morecomments {
   align-self: center;
-  color: #333;
+  color: var(--muted-color);
   text-align: center;
   text-decoration: underline;
 }
+
 .commentbubble {
   width: 100%;
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid #000;
+  border: 1px solid var(--border-color);
   border-radius: 0;
-  background: #999;
+  background: var(--panel-bg);
   overflow-wrap: anywhere;
   transition: background-color 0.3s;
 }
-.commentbubble.highlight { background-color: #fff3b0; }
+
+.commentbubble.highlight {
+  background-color: var(--highlight-bg);
+}
+
 .commentmessage {
   margin: 6px 0;
   font-size: 0.9em;
   white-space: pre-wrap;
 }
+
 .commentimage {
   display: block;
   max-width: 100%;
   max-height: 400px;
   margin: 6px 0;
 }
+
 .commenttimestamp {
-  color: #333;
+  color: var(--muted-color);
   font-size: 0.8em;
 }
+
 a.commenttimestamp {
-  color: #333;
+  color: var(--muted-color);
   cursor: pointer;
   text-decoration: underline;
 }
+
 a.commenttimestamp:hover {
-  color: black;
+  color: var(--text-color);
 }
+
 .characterlist {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 12px;
 }
+
 .character {
   display: flex;
   gap: 12px;
   padding: 10px;
-  border: 1px solid #000;
-  background: #999;
-  text-align: left; /* #contentdiv centers text by default */
+  border: 1px solid var(--border-color);
+  background: var(--panel-bg);
+  text-align: left;
 }
+
 .character img {
   width: 120px;
   height: 120px;
   object-fit: contain;
-  flex-shrink: 0; /* keeps long text from squishing the image */
+  flex-shrink: 0;
 }
+
 .characterinfo {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
 .characterinfo h2 {
   margin: 0 0 6px;
   font-size: 1.2em;
 }
+
 .characterinfo p {
   margin: 0;
 }
