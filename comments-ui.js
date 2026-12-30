@@ -14,6 +14,7 @@ async function displayComments(dayIndex, firstLoad = true) {
 
   try {
     if (firstLoad) { // wipe comments if loading first page
+      cancelReply();
       history.replaceChildren();
       highestCommentId = 0;
       lowestCommentId = null;
@@ -106,6 +107,21 @@ function formatCommentTime(timestamp) {
 function createCommentBubble(comment) {
   const bubble = document.createElement('article');
   bubble.className = 'commentbubble';
+  bubble.id = 'comment-' + comment.id;
+
+  const parent = comment.parent;
+  if (parent !== undefined && parent !== null) {
+    const quote = document.createElement('div');
+    quote.className = 'reply-preview';
+    const replyUsername = document.createElement('strong');
+    replyUsername.innerText = '@' + (comment.parent_name || 'Anonymous');
+    const replyMessage = document.createElement('span');
+    replyMessage.innerText = comment.parent_message ?? '[deleted comment]';
+    quote.append(replyUsername, replyMessage);
+    quote.classList.add('clickable');
+    quote.onclick = () => jumpToComment(parent);
+    bubble.append(quote);
+  }
 
   const author = document.createElement('strong');
   author.className = 'commentauthor';
@@ -121,9 +137,53 @@ function createCommentBubble(comment) {
     ? formatCommentTime(comment.created_at)
     : '';
 
-  bubble.append(author, message, timestamp);
+  timestamp.innerText += ' - '; // spacer for reply button
+
+  const replyLink = document.createElement('a');
+  replyLink.className = 'commenttimestamp';
+  replyLink.innerText = `Reply`;
+  replyLink.onclick = function () { startReply(comment.id, comment.name, comment.message) }
+
+  bubble.append(author, message, timestamp, replyLink);
   return bubble;
 }
+// scrolls to a comment, loading older pages until it's found
+async function jumpToComment(id) {
+  const comicId = activeComicId;
+  const find = () => ee('comment-' + id);
+
+  while (!find() && lowestCommentId > id && document.querySelector('.morecomments')) {
+    ee('commentstatus').innerText = 'Finding comment...';
+    if (!await displayComments(comicId, false)) return; // failed or changed comic
+  }
+
+  const target = find();
+  if (!target) return;
+  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  target.classList.add('highlight');
+  setTimeout(() => target.classList.remove('highlight'), 1500);
+}
+// --- Reply --- //
+// sets ui bubble above message input + moves focus to message input
+let replyTo = null; // object w/ id, username, message
+function startReply(id, username, message) {
+  replyTo = { id: id, username: username, message: message }
+  ee('replyusername').innerText = '@' + username;
+  ee('replymessage').innerText = message;
+  ee('replytarget').hidden = false;
+  ee('commentmessage').focus({ preventScroll: true });
+  ee('commentinput').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+function cancelReply() {
+  replyTo = null;
+  ee('replytarget').hidden = true;
+}
+ee('cancelreply').addEventListener('click', cancelReply);
+// ------ //
+
 // creates more button and links it to displaying the next page
 function createMoreButton(dayIndex) {
   const link = document.createElement('a');
@@ -167,7 +227,7 @@ async function submitComment(event) {
 
   submitButton.disabled = true;
   try {
-    const result = await postComment(comicId, name, message);
+    const result = await postComment(comicId, name, message, replyTo === null ? null : replyTo.id);
     messageInput.value = '';
     if (comicId === activeComicId && result.comment) {
       ee('commenthistorydiv').prepend(createCommentBubble({
@@ -175,6 +235,7 @@ async function submitComment(event) {
       }));
       highestCommentId = Math.max(highestCommentId, result.comment.id);
     }
+    cancelReply();
   } catch (error) {
     console.error('Failed to post comment:', error);
     if (comicId === activeComicId) {

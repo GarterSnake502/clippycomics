@@ -18,8 +18,13 @@
       <br>
       <div id='commentdiv'>
         <form id='commentinput'>
+          <div id='replytarget' class='reply-preview' hidden>
+            <button id='cancelreply' type='button'>x</button>
+            <strong id='replyusername'></strong>
+            <span id='replymessage'></span>
+          </div>
           <label for='commentname'>Name (optional)</label>
-          <input id='commentname' name='name' type='text' maxlength='80'>
+          <input id='commentname' name='name' type='text' maxlength='50'>
           <label for='commentmessage'>Comment</label>
           <textarea id='commentmessage' name='message' maxlength='2000' required></textarea>
           <button id='commentsubmit' type='submit'>Send</button>

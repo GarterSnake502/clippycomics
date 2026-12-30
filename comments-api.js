@@ -1,12 +1,12 @@
 const API_URL = "https://cc-comments-api.trouttrifle.workers.dev";
 // Post a comment
-async function postComment(comic, name, message) {
+async function postComment(comic, name, message, parent = null) {
     const response = await fetch(`${API_URL}/comments`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({ comic, name, message })
+        body: JSON.stringify({ comic, name, message, parent })
     });
 
     const result = await response.json();
