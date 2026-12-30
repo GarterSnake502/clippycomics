@@ -116,7 +116,7 @@ function createCommentBubble(comment) {
     const replyUsername = document.createElement('strong');
     replyUsername.innerText = '@' + (comment.parent_name || 'Anonymous');
     const replyMessage = document.createElement('span');
-    replyMessage.innerText = comment.parent_message ?? '[deleted comment]';
+    replyMessage.innerText = comment.parent_message || '[image]';
     quote.append(replyUsername, replyMessage);
     quote.classList.add('clickable');
     quote.onclick = () => jumpToComment(parent);
@@ -137,7 +137,7 @@ function createCommentBubble(comment) {
     ? formatCommentTime(comment.created_at)
     : '';
 
-  timestamp.innerText += ' - '; // spacer for reply button
+  timestamp.innerText += ' · '; // spacer for reply button
 
   const replyLink = document.createElement('a');
   replyLink.className = 'commenttimestamp';
@@ -145,6 +145,8 @@ function createCommentBubble(comment) {
   replyLink.onclick = function () { startReply(comment.id, comment.name, comment.message) }
 
   bubble.append(author, message, timestamp, replyLink);
+
+  if (comment.image) message.after(createCommentImage(comment.image));
   return bubble;
 }
 // scrolls to a comment, loading older pages until it's found
@@ -169,7 +171,7 @@ let replyTo = null; // object w/ id, username, message
 function startReply(id, username, message) {
   replyTo = { id: id, username: username, message: message }
   ee('replyusername').innerText = '@' + username;
-  ee('replymessage').innerText = message;
+  ee('replymessage').innerText = message || '[image]';
   ee('replytarget').hidden = false;
   ee('commentmessage').focus({ preventScroll: true });
   ee('commentinput').scrollIntoView({
@@ -206,6 +208,21 @@ function createMoreButton(dayIndex) {
   });
   return link;
 }
+// --- Attach Image --- //
+// shows the chosen file's name, or "+ Image" if there isn't one
+function updateAttachButton() {
+  const file = ee('commentimage').files[0];
+  ee('attachimage').innerText = file ? `x ${file.name}` : "+ Image";
+}
+function clearImage() {
+  ee('commentimage').value = '';
+  updateAttachButton();
+}
+ee('commentimage').addEventListener('change', updateAttachButton);
+ee('attachimage').addEventListener('click', () => {
+  if (ee('commentimage').files[0]) clearImage();
+  else ee('commentimage').click(); // open file picker
+})
 
 // Submit comment to post + update comment history
 async function submitComment(event) {
@@ -219,7 +236,8 @@ async function submitComment(event) {
   const status = ee('commentstatus');
   const name = nameInput.value.trim() || 'Anonymous';
   const message = messageInput.value.trim();
-  if (!message) {
+  const file = ee('commentimage').files[0];
+  if (!message.trim() && !file) {
     messageInput.focus();
     return;
   }
@@ -227,8 +245,13 @@ async function submitComment(event) {
 
   submitButton.disabled = true;
   try {
-    const result = await postComment(comicId, name, message, replyTo === null ? null : replyTo.id);
+    const replyId = replyTo === null ? null : replyTo.id;
+    const file = ee('commentimage').files[0];
+    if (file) status.innerText = 'Uploading image...';
+    const image = file ? await uploadImage(file) : null;
+    const result = await postComment(comicId, name, message, replyId, image);
     messageInput.value = '';
+    clearImage();
     if (comicId === activeComicId && result.comment) {
       ee('commenthistorydiv').prepend(createCommentBubble({
         ...result.comment

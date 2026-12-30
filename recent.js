@@ -60,7 +60,7 @@ function createCommentBubble(comment) {
   timestamp.innerText = comment.created_at
     ? formatCommentTime(comment.created_at)
     : '';
-  timestamp.innerText += ' - '; // spacer for comicLink
+  timestamp.innerText += ' · '; // spacer for comicLink
 
   const comicLink = document.createElement('a');
   comicLink.className = 'commenttimestamp';
@@ -69,11 +69,14 @@ function createCommentBubble(comment) {
     comicLink.innerText = 'Chat';
   }
   else {
-    comicLink.href = `index.html?comic=${encodeURIComponent(comment.comic)}`;
+    comicLink.href = `?comic=${encodeURIComponent(comment.comic)}`;
     comicLink.innerText = `Comic ${comment.comic}`;
   }
 
   bubble.append(author, message, timestamp, comicLink);
+
+  if (comment.image) message.after(createCommentImage(comment.image));
+
   return bubble;
 }
 // creates more button and links it to displaying the next page

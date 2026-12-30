@@ -19,7 +19,10 @@
       <label class='header2' id='datelabel'></label>
       <br>
       <button id='prevbtn' onclick='doPrev();'>Previous</button>
-      <button id='jumpbtn' onclick='doJump();'>Jump</button>
+      <span id='jumpwrap'>
+        <button id='jumpbtn' onclick="ee('jumpdate').showPicker();">Jump</button>
+        <input id='jumpdate' type='date' tabindex='-1' aria-hidden='true'>
+      </span>
       <button id='latestbtn' onclick='doLatest();'>Latest</button>
       <button id='nextbtn' onclick='doNext();'>Next</button>
       <br>
@@ -39,8 +42,12 @@
           <label for='commentname'>Name (optional)</label>
           <input id='commentname' name='name' type='text' maxlength='50'>
           <label for='commentmessage'>Comment</label>
-          <textarea id='commentmessage' name='message' maxlength='2000' required></textarea>
-          <button id='commentsubmit' type='submit'>Send</button>
+          <textarea id='commentmessage' name='message' maxlength='2000'></textarea>
+          <div id='commentactions'>
+            <button id='commentsubmit' type='submit'>Send</button>
+            <button id='attachimage' type='button'>+ Image</button>
+            <input id='commentimage' type='file' accept='image/*' hidden>
+          </div>
           <p id='commentstatus' role='status' aria-live='polite'></p>
         </form>
         <div id='commenthistorydiv'></div>
