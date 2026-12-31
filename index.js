@@ -107,6 +107,10 @@ if (maxDateIndex >= maxIndex) { // comics have ended--set maxDate to last comic
 ee('jumpdate').min = toInputDate(minDate);
 ee('jumpdate').max = toInputDate(maxDate);
 ee('jumpdate').addEventListener('change', doJump);
+// other browsers open the picker natively on click; desktop Firefox only does from its calendar icon
+if (CSS.supports('-moz-appearance', 'none') && matchMedia('(pointer: fine)').matches) {
+  ee('jumpdate').addEventListener('click', () => ee('jumpdate').showPicker());
+}
 
 // --- Load Bookmarked Comic --- //
 var loadedBookmark = getCookie('bookmark');
