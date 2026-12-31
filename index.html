@@ -24,7 +24,7 @@
       <button id='prevbtn' onclick='doPrev();'>Previous</button>
       <span id='jumpwrap'>
         <button id='jumpbtn' onclick="ee('jumpdate').showPicker();">Jump</button>
-        <input id='jumpdate' type='date' tabindex='-1' aria-hidden='true'>
+        <input id='jumpdate' type='date' onclick='try { this.showPicker(); } catch {}' tabindex='-1' aria-hidden='true'>
       </span>
       <button id='latestbtn' onclick='doLatest();'>Latest</button>
       <button id='nextbtn' onclick='doNext();'>Next</button>
