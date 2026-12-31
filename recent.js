@@ -69,7 +69,7 @@ function createCommentBubble(comment) {
     comicLink.innerText = 'Chat';
   }
   else {
-    comicLink.href = `?comic=${encodeURIComponent(comment.comic)}`;
+    comicLink.href = `/?comic=${encodeURIComponent(comment.comic)}`;
     comicLink.innerText = `Comic ${comment.comic}`;
   }
 
