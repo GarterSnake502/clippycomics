@@ -18,6 +18,7 @@ html, body {
 }
 
 button {
+  font-family: inherit;
   font-size: 16px;
   cursor: pointer;
   background: var(--button-bg);

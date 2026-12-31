@@ -1,0 +1,13 @@
+{
+  "name": "Clippy Comics",
+  "short_name": "Clippy",
+  "start_url": "./index.html",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "400x400",
+      "type": "image/png"
+    }
+  ]
+}
