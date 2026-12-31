@@ -25,24 +25,33 @@ function getCookie(cname) {
 }
 // --- Visit Counter --- //
 async function loadVisitCounter() {
-    const counter = document.getElementById("visitcounter");
-    if (!counter) return;
+  // add url parameter "excludevisit" to set device as non-incrementing visit
+  const excludeParam = new URLSearchParams(window.location.search).get('excludevisit');
+  if (excludeParam === "true") {
+    localStorage.setItem("excludevisit", "true");
+    return;
+  }
+  else if (excludeParam === "false") localStorage.setItem("excludevisit", "false");
+  if (localStorage.getItem("excludevisit") === "true") sessionStorage.setItem("visited", "true"); // don't append visit
 
-    const visited = sessionStorage.getItem("visited");
+  const counter = document.getElementById("visitcounter");
+  if (!counter) return;
 
-    const response = await fetch(
-        "https://cc-comments-api.trouttrifle.workers.dev/visits",
-        { method: visited ? "GET" : "POST" }
-    );
+  const visited = sessionStorage.getItem("visited");
 
-    if (!response.ok) return;
+  const response = await fetch(
+      "https://cc-comments-api.trouttrifle.workers.dev/visits",
+      { method: visited ? "GET" : "POST" }
+  );
 
-    const data = await response.json();
+  if (!response.ok) return;
 
-    sessionStorage.setItem("visited", "true");
+  const data = await response.json();
 
-    counter.textContent = `${data.count} visits since January 1, 2027`;
-    console.log(counter.textContent);
+  sessionStorage.setItem("visited", "true");
+
+  counter.textContent = `${data.count} visits since January 1, 2027`;
+  console.log(counter.textContent);
 }
 
 loadVisitCounter().catch(console.error);
